@@ -1,0 +1,47 @@
+
+    <div style={{ maxWidth: "400px", margin: "auto", padding: "20px", border: "1px solid #ccc", borderRadius: "8px" }}>
+      {step === 1 && (
+        <div>
+          <h2>Step 1: Enter Details</h2>
+          <div>
+            <label>Name:</label>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Enter your name"
+              style={{ width: "100%", marginBottom: "10px" }}
+            />
+          </div>
+          <div>
+            <label>Email:</label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Enter your email"
+              style={{ width: "100%", marginBottom: "10px" }}
+            />
+          </div>
+          <button onClick={nextStep} disabled={!formData.name || !formData.email}>
+            Next
+          </button>
+        </div>
+      )}
+
+      {step === 2 && (
+        <div>
+          <h2>Step 2: Summary</h2>
+          <p><strong>Name:</strong> {formData.name}</p>
+          <p><strong>Email:</strong> {formData.email}</p>
+          <button onClick={prevStep} style={{ marginRight: "10px" }}>Back</button>
+          <button onClick={() => alert("Form submitted!")}>Submit</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default StudentForm;
